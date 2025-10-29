@@ -227,6 +227,24 @@ msgstr "変換時に残しておく PhysBoneCollider を選択します。"
 msgid "AvatarConverterContactsTooltip"
 msgstr "変換時に残しておく ContactSender と ContactReceiver を選択します。"
 
+msgid "AvatarConverterPhysBonesHeader"
+msgstr "残すPhysBones"
+
+msgid "AvatarConverterPhysBoneCollidersHeader"
+msgstr "残すPhysBone Colliders"
+
+msgid "AvatarConverterContactsHeader"
+msgstr "残すContact Senders & Receivers"
+
+msgid "NoPhysBonesFound"
+msgstr "PhysBonesが見つかりません。"
+
+msgid "NoPhysBoneCollidersFound"
+msgstr "PhysBone Collidersが見つかりません。"
+
+msgid "NoContactsFound"
+msgstr "Contact Senders & Receiversが見つかりません。"
+
 msgid "OpenAvatarBuilder"
 msgstr "非破壊的に変換する"
 
@@ -397,6 +415,24 @@ msgstr "すべて解除"
 
 msgid "ApplyButtonLabel"
 msgstr "適用"
+
+msgid "SelectAllPhysBonesButtonTooltip"
+msgstr "Questアバターに残すPhysBonesをすべて選択します"
+
+msgid "DeselectAllPhysBonesButtonTooltip"
+msgstr "PhysBonesをすべて解除します（Questアバターから削除されます）"
+
+msgid "SelectAllPhysBoneCollidersButtonTooltip"
+msgstr "Questアバターに残すPhysBone Collidersをすべて選択します"
+
+msgid "DeselectAllPhysBoneCollidersButtonTooltip"
+msgstr "PhysBone Collidersをすべて解除します（Questアバターから削除されます）"
+
+msgid "SelectAllContactsButtonTooltip"
+msgstr "Questアバターに残すContactsをすべて選択します"
+
+msgid "DeselectAllContactsButtonTooltip"
+msgstr "Contactsをすべて解除します（Questアバターから削除されます）"
 
 msgid "TextureLabel"
 msgstr "テクスチャ"

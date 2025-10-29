@@ -224,6 +224,24 @@ msgstr "Установите коллайдеры физической кост�
 msgid "AvatarConverterContactsTooltip"
 msgstr "Установите отправители и получатели контактов, которые нужно сохранить во время конвертации."
 
+msgid "AvatarConverterPhysBonesHeader"
+msgstr "PhysBones для сохранения"
+
+msgid "AvatarConverterPhysBoneCollidersHeader"
+msgstr "PhysBone Colliders для сохранения"
+
+msgid "AvatarConverterContactsHeader"
+msgstr "Contact Senders & Receivers для сохранения"
+
+msgid "NoPhysBonesFound"
+msgstr "PhysBones не найдены."
+
+msgid "NoPhysBoneCollidersFound"
+msgstr "PhysBone Colliders не найдены."
+
+msgid "NoContactsFound"
+msgstr "Contact Senders & Receivers не найдены."
+
 msgid "OpenAvatarBuilder"
 msgstr "Неразрушающее преобразование"
 
@@ -394,6 +412,24 @@ msgstr "Снять выделение"
 
 msgid "ApplyButtonLabel"
 msgstr "Применить"
+
+msgid "SelectAllPhysBonesButtonTooltip"
+msgstr "Выбрать все PhysBones для сохранения в Quest-аватаре"
+
+msgid "DeselectAllPhysBonesButtonTooltip"
+msgstr "Отменить выбор всех PhysBones (они будут удалены из Quest-аватара)"
+
+msgid "SelectAllPhysBoneCollidersButtonTooltip"
+msgstr "Выбрать все PhysBone Colliders для сохранения в Quest-аватаре"
+
+msgid "DeselectAllPhysBoneCollidersButtonTooltip"
+msgstr "Отменить выбор всех PhysBone Colliders (они будут удалены из Quest-аватара)"
+
+msgid "SelectAllContactsButtonTooltip"
+msgstr "Выбрать все Contacts для сохранения в Quest-аватаре"
+
+msgid "DeselectAllContactsButtonTooltip"
+msgstr "Отменить выбор всех Contacts (они будут удалены из Quest-аватара)"
 
 msgid "TextureLabel"
 msgstr "Текстура"
