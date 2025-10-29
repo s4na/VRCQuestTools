@@ -196,12 +196,62 @@ namespace KRT.VRCQuestTools.Inspector
                             OnClickSelectAvatarDynamicsComponentsButton(descriptor);
                         }
 
+                        EditorGUILayout.Space();
+
+                        // PhysBones to Keep
+                        EditorGUILayout.LabelField("PhysBones to Keep", EditorStyles.boldLabel);
+                        using (var horizontal = new EditorGUILayout.HorizontalScope())
+                        {
+                            if (GUILayout.Button(i18n.SelectAllButtonLabel))
+                            {
+                                OnClickSelectAllPhysBones(descriptor, so);
+                            }
+                            if (GUILayout.Button(i18n.DeselectAllButtonLabel))
+                            {
+                                OnClickDeselectAllPhysBones(so);
+                            }
+                        }
                         var m_physBones = so.FindProperty("physBonesToKeep");
-                        EditorGUILayout.PropertyField(m_physBones, new GUIContent("PhysBones to Keep", i18n.AvatarConverterPhysBonesTooltip));
+                        EditorGUILayout.PropertyField(m_physBones, new GUIContent(string.Empty, i18n.AvatarConverterPhysBonesTooltip), true);
+
+                        EditorGUILayout.Space();
+
+                        // PhysBone Colliders to Keep
+                        EditorGUILayout.LabelField("PhysBone Colliders to Keep", EditorStyles.boldLabel);
+                        using (var horizontal = new EditorGUILayout.HorizontalScope())
+                        {
+                            if (GUILayout.Button(i18n.SelectAllButtonLabel))
+                            {
+                                OnClickSelectAllPhysBoneColliders(descriptor, so);
+                            }
+                            if (GUILayout.Button(i18n.DeselectAllButtonLabel))
+                            {
+                                OnClickDeselectAllPhysBoneColliders(so);
+                            }
+                        }
                         var m_physBoneColliders = so.FindProperty("physBoneCollidersToKeep");
-                        EditorGUILayout.PropertyField(m_physBoneColliders, new GUIContent("PhysBone Colliders to Keep", i18n.AvatarConverterPhysBoneCollidersTooltip));
+                        EditorGUILayout.PropertyField(m_physBoneColliders, new GUIContent(string.Empty, i18n.AvatarConverterPhysBoneCollidersTooltip), true);
+
+                        EditorGUILayout.Space();
+
+                        // Contact Senders & Receivers to Keep
+                        EditorGUILayout.LabelField("Contact Senders & Receivers to Keep", EditorStyles.boldLabel);
+                        using (var horizontal = new EditorGUILayout.HorizontalScope())
+                        {
+                            if (GUILayout.Button(i18n.SelectAllButtonLabel))
+                            {
+                                OnClickSelectAllContacts(descriptor, so);
+                            }
+                            if (GUILayout.Button(i18n.DeselectAllButtonLabel))
+                            {
+                                OnClickDeselectAllContacts(so);
+                            }
+                        }
                         var m_contacts = so.FindProperty("contactsToKeep");
-                        EditorGUILayout.PropertyField(m_contacts, new GUIContent("Contact Senders & Receivers to Keep", i18n.AvatarConverterContactsTooltip));
+                        EditorGUILayout.PropertyField(m_contacts, new GUIContent(string.Empty, i18n.AvatarConverterContactsTooltip), true);
+
+                        EditorGUILayout.Space();
+
                         AvatarDynamicsPerformanceGUI(stats);
                     }
 
@@ -450,6 +500,66 @@ namespace KRT.VRCQuestTools.Inspector
             window.physBoneCollidersToKeep = converterSettings.physBoneCollidersToKeep;
             window.contactsToKeep = converterSettings.contactsToKeep;
             window.Show();
+        }
+
+        private void OnClickSelectAllPhysBones(VRC_AvatarDescriptor avatar, SerializedObject so)
+        {
+            var allPhysBones = avatar.GetComponentsInChildren<VRCPhysBone>(true);
+            var property = so.FindProperty("physBonesToKeep");
+            property.ClearArray();
+            for (int i = 0; i < allPhysBones.Length; i++)
+            {
+                property.InsertArrayElementAtIndex(i);
+                property.GetArrayElementAtIndex(i).objectReferenceValue = allPhysBones[i];
+            }
+            so.ApplyModifiedProperties();
+        }
+
+        private void OnClickDeselectAllPhysBones(SerializedObject so)
+        {
+            var property = so.FindProperty("physBonesToKeep");
+            property.ClearArray();
+            so.ApplyModifiedProperties();
+        }
+
+        private void OnClickSelectAllPhysBoneColliders(VRC_AvatarDescriptor avatar, SerializedObject so)
+        {
+            var allColliders = avatar.GetComponentsInChildren<VRCPhysBoneCollider>(true);
+            var property = so.FindProperty("physBoneCollidersToKeep");
+            property.ClearArray();
+            for (int i = 0; i < allColliders.Length; i++)
+            {
+                property.InsertArrayElementAtIndex(i);
+                property.GetArrayElementAtIndex(i).objectReferenceValue = allColliders[i];
+            }
+            so.ApplyModifiedProperties();
+        }
+
+        private void OnClickDeselectAllPhysBoneColliders(SerializedObject so)
+        {
+            var property = so.FindProperty("physBoneCollidersToKeep");
+            property.ClearArray();
+            so.ApplyModifiedProperties();
+        }
+
+        private void OnClickSelectAllContacts(VRC_AvatarDescriptor avatar, SerializedObject so)
+        {
+            var allContacts = new VRChatAvatar(avatar).GetNonLocalContacts();
+            var property = so.FindProperty("contactsToKeep");
+            property.ClearArray();
+            for (int i = 0; i < allContacts.Length; i++)
+            {
+                property.InsertArrayElementAtIndex(i);
+                property.GetArrayElementAtIndex(i).objectReferenceValue = allContacts[i];
+            }
+            so.ApplyModifiedProperties();
+        }
+
+        private void OnClickDeselectAllContacts(SerializedObject so)
+        {
+            var property = so.FindProperty("contactsToKeep");
+            property.ClearArray();
+            so.ApplyModifiedProperties();
         }
 
         private void OnClickPrefabStageExitButton()
